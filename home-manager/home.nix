@@ -112,7 +112,8 @@ in
         dua
         fzf
         # docker-client
-        podman
+        podman-compose
+        podman-desktop
         grc
         fusuma
         nixfmt
@@ -135,6 +136,7 @@ in
         jujutsu
         just
         gittyup
+        delta
         insomnia
         bruno
         bitwarden-desktop
@@ -275,6 +277,7 @@ in
 
       programs.lazyvim = {
         enable = true;
+        ignoreBuildNotifications = true;
 
         extras = {
           lang.git.enable = true;
@@ -327,6 +330,9 @@ in
         '';
       };
 
+      services.podman = {
+        enable = true;
+      };
       # programs.neovim = {
       #   enable = true;
       #   withRuby = false;
