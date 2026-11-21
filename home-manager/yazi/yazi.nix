@@ -10,11 +10,11 @@
       enableFishIntegration = true;
       shellWrapperName = "y";
       initLua = ./init.lua;
-      plugins = with pkgs; {
-        git = yaziPlugins.git;
-        lazygit = yaziPlugins.lazygit;
-        mount = yaziPlugins.mount;
-        ouch = yaziPlugins.ouch;
+      plugins = with pkgs.unstable.yaziPlugins; {
+        git = git;
+        lazygit = lazygit;
+        mount = mount;
+        ouch = ouch;
         system-clipboard =
           inputs.nix-yazi-plugins.packages.${pkgs.stdenv.hostPlatform.system}.system-clipboard;
         bunny = "${inputs.bunny-yazi}";
@@ -163,18 +163,10 @@
           }
         ];
       };
+
       keymap = {
         mgr.prepend_keymap = [
-          {
-            on = "Z";
-            run = "plugin fzf";
-            desc = "Jump to a file/directory via fzf";
-          }
-          {
-            on = "z";
-            run = "plugin zoxide";
-            desc = "Jump to a directory via zoxide";
-          }
+          # general keymaps
           {
             on = "<C-h>";
             run = "tab_switch -1 --relative";
@@ -185,7 +177,37 @@
             run = "tab_switch 1 --relative";
             desc = "Switch to next tab";
           }
-          # bunny (bookmarks)
+          {
+            on = [
+              "g"
+              "t"
+            ];
+            run = "shell --orphan -- kitty";
+            desc = "Open new terminal in current directory";
+          }
+          {
+            on = "<C-t>";
+            run = "cd ~/.local/share/Trash/files";
+            desc = "Go to trash";
+          }
+          {
+            on = "S";
+            run = "search --via=rga";
+            desc = "Search files by content via ripgrep";
+          }
+
+          # plugins
+          {
+            on = "Z";
+            run = "plugin fzf";
+            desc = "Jump to a file/directory via fzf";
+          }
+          {
+            on = "z";
+            run = "plugin zoxide";
+            desc = "Jump to a directory via zoxide";
+          }
+          ## bunny (bookmarks)
           {
             on = "b";
             run = "plugin bunny";
@@ -196,6 +218,7 @@
             run = "plugin bunny fuzzy";
             desc = "Start bunny.yazi fuzzy search";
           }
+
           {
             run = "plugin lazygit";
             on = [
@@ -274,19 +297,6 @@
             ];
             run = "plugin system-clipboard";
             desc = "Copy selection to system clipboard";
-          }
-          {
-            on = [
-              "g"
-              "t"
-            ];
-            run = "shell --orphan -- kitty";
-            desc = "Open new terminal in current directory";
-          }
-          {
-            on = "<C-t>";
-            run = "cd ~/.local/share/Trash/files";
-            desc = "Go to trash";
           }
         ];
       };
