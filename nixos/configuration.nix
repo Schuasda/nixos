@@ -376,34 +376,11 @@
 
   networking.wireguard = {
     enable = true;
-    # interfaces.Bachappen = {
-    #   privateKeyFile = "/home/schuasda/wireguard/Fritz_Bachappen/private.key";
-    #   ips = [
-    #     "192.168.178.204/32"
-    #     "fde1:fd6a:5749::204/128"
-    #   ];
-    #   # dns = [
-    #   #   "192.168.178.50,192.168.178.1"
-    #   #   "fde1:fd6a:5749::50"
-    #   #   "fde1:fd6a:5749::ab6:57ff:fe7b:e418"
-    #   #   "fritz.box"
-    #   # ];
+  };
 
-    #   peers = [
-    #     {
-    #       publicKey = "w1/GsYT45MGD5wcGVecDCJLaVzOMdU2cwKxSW52gaUA=";
-    #       presharedKeyFile = "/home/schuasda/wireguard/Fritz_Bachappen/preshared.key";
-    #       allowedIPs = [
-    #         "192.168.178.0/24"
-    #         "0.0.0.0/0"
-    #         "fde1:fd6a:5749::/64"
-    #         "::/0"
-    #       ];
-    #       endpoint = "i661wryc64ue2skr.myfritz.net:50644";
-    #       persistentKeepalive = 25;
-    #     }
-    #   ];
-    # };
+  # Enable Tailscale
+  services.tailscale = {
+    enable = true;
   };
 
   # This value determines the NixOS release from which the default
