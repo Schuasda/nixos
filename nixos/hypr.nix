@@ -67,7 +67,7 @@
 
   programs.hyprlock = {
     enable = true;
-    # package = inputs.hyprlock.packages.${pkgs.stdenv.hostPlatform.system}.hyprlock;
+    package = inputs.hyprlock.packages.${pkgs.stdenv.hostPlatform.system}.hyprlock;
   };
 
   services.hypridle = {
@@ -147,7 +147,7 @@
     cliphist
     nwg-look
     qt6Packages.qt6ct
-    waybar
+    unstable.waybar
     rofi
     polkit_gnome
     gnome-themes-extra
