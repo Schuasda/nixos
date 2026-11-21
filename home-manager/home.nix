@@ -215,13 +215,52 @@ in
       programs.git = {
         enable = true;
         lfs.enable = true;
-        #TODO: config
+        settings = {
+          user = {
+            name = "Simon Lehmair";
+            email = "simon@fonto.de";
+          };
+          init.defaultBranch = "main";
+          pull.rebase = true;
+          rebase.autoStash = true;
+          push.autoSetupRemote = true;
+          fetch.prune = true;
+          branch.sort = "-committerdate";
+          diff.algorithm = "histogram";
+          merge.conflictstyle = "zdiff3";
+          rerere.enabled = true;
+        };
       };
 
       programs.lazygit = {
         enable = true;
         enableFishIntegration = true;
         package = pkgs.unstable.lazygit;
+
+        settings = {
+          git = {
+            diffRenderers = [
+              {
+                colorArg = "always";
+                command = "delta --paging=never --hyperlinks --hyperlinks-file-link-format='lazygit-edit://{path}:{line}'";
+              }
+            ];
+          };
+          keybinding = {
+            universal = {
+              nextTab = "#";
+              prevTab = "ä";
+            };
+          };
+          customCommands = [
+            {
+              key = "i";
+              command = "$EDITOR \"$(git rev-parse --show-toplevel)/.gitignore\"";
+              context = "status";
+              output = "terminal";
+            }
+          ];
+        };
       };
 
       programs.vscode = {
