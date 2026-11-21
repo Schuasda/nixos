@@ -123,14 +123,9 @@ in
         zenstates
         zenmonitor
 
-        # todoist-electron
-        #planify
         ticktick
 
-        # jetbrains.webstorm
         dbeaver-bin
-        # jellyfin-media-player
-        delfin
         nodejs
         ungit
         jujutsu
@@ -590,6 +585,7 @@ in
             # Use pidof to prevent duplicate processes
             lock_cmd = "pidof hyprlock || hyprlock";
             before_sleep_cmd = "loginctl lock-session";
+            unlock_cmd = "pkill - 9 - x hyprlock";
             after_sleep_cmd = "hyprctl dispatch dpms on";
           };
 
