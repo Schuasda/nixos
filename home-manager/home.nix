@@ -113,10 +113,11 @@ in
         fzf
         # docker-client
         podman-compose
-        podman-desktop
+        # podman-desktop
         grc
         fusuma
         nixfmt
+        ruff
         clipboard-jh
 
         zenith
@@ -326,27 +327,8 @@ in
       };
 
       services.podman = {
-        enable = true;
+        # enable = true;
       };
-      # programs.neovim = {
-      #   enable = true;
-      #   withRuby = false;
-      #   withPython3 = false;
-      #   defaultEditor = true;
-      #   # extraPackages = with pkgs; [
-      #   #   lua-language-server
-      #   #   stylua
-      #   #   ripgrep
-      #   # ];
-
-      #   plugins = with pkgs.vimPlugins; [
-      #     # lazy-nvim
-      #     telescope-nvim
-      #     telescope-zoxide
-      #     vim-ghost
-      #   ];
-
-      # };
 
       programs.kitty = {
         enable = true;

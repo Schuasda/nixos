@@ -280,7 +280,20 @@
       "gamemode"
       "wireshark"
       "container"
+      "podman"
       "plugdev"
+    ];
+    subUidRanges = [
+      {
+        startUid = 100000;
+        count = 65536;
+      }
+    ];
+    subGidRanges = [
+      {
+        startGid = 100000;
+        count = 65536;
+      }
     ];
   };
 
@@ -381,6 +394,13 @@
   # Enable Tailscale
   services.tailscale = {
     enable = true;
+  };
+
+  virtualisation = {
+    podman = {
+      enable = true;
+    };
+    containers.registries.search = [ "docker.io" ];
   };
 
   # This value determines the NixOS release from which the default

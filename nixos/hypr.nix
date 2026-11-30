@@ -42,6 +42,7 @@
     login.enable = true;
     login.enableGnomeKeyring = true;
     login.fprintAuth = true;
+    hyprlock.enableGnomeKeyring = true;
   };
 
   services.dbus.packages = [
@@ -149,6 +150,8 @@
     qt6Packages.qt6ct
     unstable.waybar
     rofi
+    walker
+    elephant
     polkit_gnome
     gnome-themes-extra
     zsh
