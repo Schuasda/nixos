@@ -1,19 +1,20 @@
 { pkgs, ... }:
 let
   latex-oth = pkgs.stdenvNoCC.mkDerivation {
-    name = "latex-oth";
+    pname = "latex-oth";
+    version = "1.0";
     src = ./texmf_OTHR;
     installPhase = ''
-      # mkdir -p $out
+      mkdir -p $out
       cp -r $src $out
       # if command -v texhash >/dev/null 2>&1; then texhash $out/share/texmf || true; fi
     '';
     passthru = {
       tlType = "run";
       # texlive will look for a 'tex' attribute on the derivation; many texlive helpers use passthru.tex
-      tex = {
-        path = "$out/share/texmf";
-      };
+      # tex = {
+      #   path = "$out/share/texmf";
+      # };
     };
 
   };

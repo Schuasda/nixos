@@ -4,7 +4,6 @@
 {
   config,
   lib,
-  pkgs,
   modulesPath,
   ...
 }:
@@ -31,18 +30,19 @@
     extraModulePackages = [ config.boot.kernelPackages.evdi ];
   };
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/e7721dd9-37bd-42f3-a895-1d1005fe5f91";
-    fsType = "ext4";
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/468D-170B";
-    fsType = "vfat";
-    options = [
-      "fmask=0022"
-      "dmask=0022"
-    ];
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-uuid/e7721dd9-37bd-42f3-a895-1d1005fe5f91";
+      fsType = "ext4";
+    };
+    "/boot" = {
+      device = "/dev/disk/by-uuid/468D-170B";
+      fsType = "vfat";
+      options = [
+        "fmask=0022"
+        "dmask=0022"
+      ];
+    };
   };
 
   swapDevices = [ ];

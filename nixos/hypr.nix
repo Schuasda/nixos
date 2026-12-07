@@ -9,32 +9,53 @@
   # services.displayManager.sddm.enable = true;
   # services.displayManager.sddm.wayland.enable = true;
 
-  programs.hyprland = {
-    enable = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    portalPackage =
-      inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-    withUWSM = true; # recommended for most users
-    xwayland.enable = true; # Xwayland can be disabled.
-  };
-
-  programs.uwsm = {
-    enable = true;
-    waylandCompositors = {
-      hyprland = {
-        prettyName = "Hyprland";
-        comment = "Hyprland compositor managed by UWSM";
-        binPath = "/run/current-system/sw/bin/Hyprland";
+  programs = {
+    hyprland = {
+      enable = true;
+      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      portalPackage =
+        inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+      withUWSM = true; # recommended for most users
+      xwayland.enable = true; # Xwayland can be disabled.
+    };
+    uwsm = {
+      enable = true;
+      waylandCompositors = {
+        hyprland = {
+          prettyName = "Hyprland";
+          comment = "Hyprland compositor managed by UWSM";
+          binPath = "/run/current-system/sw/bin/Hyprland";
+        };
       };
+    };
+    seahorse.enable = true;
+    hyprlock = {
+      enable = true;
+      package = inputs.hyprlock.packages.${pkgs.stdenv.hostPlatform.system}.hyprlock;
     };
   };
 
-  services.gnome = {
-    gnome-keyring.enable = true;
-    # Gnome online accounts (Google Drive, Nextcloud, etc.)
-    gnome-online-accounts.enable = true;
+  services = {
+    gnome = {
+      gnome-keyring.enable = true;
+      # Gnome online accounts (Google Drive, Nextcloud, etc.)
+      gnome-online-accounts.enable = true;
+    };
+    dbus.packages = [
+      pkgs.gnome-keyring
+      pkgs.gcr_4
+    ];
+    xserver.displayManager.sessionCommands = ''
+      eval $(gnome-keyring-daemon --start --daemonize --components=ssh,secrets)
+      export SSH_AUTH_SOCK
+    '';
+    hypridle = {
+      enable = true;
+      package = inputs.hypridle.packages.${pkgs.stdenv.hostPlatform.system}.hypridle;
+    };
+    upower.enable = true;
   };
-  programs.seahorse.enable = true; # enable the graphical frontend for managing
+  # enable the graphical frontend for managing
 
   security.pam.services = {
     # greetd.enableGnomeKeyring = true;
@@ -45,45 +66,32 @@
     hyprlock.enableGnomeKeyring = true;
   };
 
-  services.dbus.packages = [
-    pkgs.gnome-keyring
-    pkgs.gcr
-  ];
-
-  services.xserver.displayManager.sessionCommands = ''
-    eval $(gnome-keyring-daemon --start --daemonize --components=ssh,secrets)
-    export SSH_AUTH_SOCK
-  '';
-
-  systemd.packages = with pkgs; [
-    hyprpolkitagent
-    swaynotificationcenter
-  ];
-
-  systemd.user.services.hyprpolkitagent = {
-    wantedBy = [ "graphical-session.target" ];
-    wants = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-  };
-
-  programs.hyprlock = {
-    enable = true;
-    package = inputs.hyprlock.packages.${pkgs.stdenv.hostPlatform.system}.hyprlock;
-  };
-
-  services.hypridle = {
-    enable = true;
-    package = inputs.hypridle.packages.${pkgs.stdenv.hostPlatform.system}.hypridle;
+  systemd = {
+    packages = with pkgs; [
+      hyprpolkitagent
+      swaynotificationcenter
+    ];
+    user.services.hyprpolkitagent = {
+      wantedBy = [ "graphical-session.target" ];
+      wants = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+    };
   };
 
   xdg.portal = {
     enable = true;
     extraPortals = [
       pkgs.xdg-desktop-portal-termfilechooser
+      pkgs.xdg-desktop-portal-gtk
     ];
+    config.common = {
+      default = [
+        "hyprland"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+    };
   };
-
-  services.upower.enable = true;
 
   environment.sessionVariables = {
     QML2_IMPORT_PATH = "${pkgs.kdePackages.qt5compat}/lib/qt-6/qml";
@@ -121,8 +129,6 @@
     hyprlock
     hypridle
     hyprpicker
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-hyprland
     libnotify
     inotify-tools
     fastfetch
