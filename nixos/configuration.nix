@@ -74,10 +74,27 @@
 
     kernelPackages = pkgs.linuxPackages_zen;
     # kernelParams = [ "amdgpu.dcfeatures=0x2" ];
+    resumeDevice = "/dev/disk/by-uuid/e7721dd9-37bd-42f3-a895-1d1005fe5f91";
+    kernelParams = [
+      "resume_offset=135481344"
+      "secretmen.enable=0"
+    ];
   };
 
   services = {
+    gvfs.enable = true;
+    udisks2.enable = true;
+    power-profiles-daemon.enable = true;
     logrotate.checkConfig = false;
+    timesyncd.enable = true;
+    fwupd.enable = true;
+    fprintd.enable = true;
+    envfs.enable = true;
+    flatpak.enable = true;
+    pulseaudio.enable = false;
+    getty.autologinUser = "schuasda";
+    logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+
     resolved = {
       enable = true;
       #    dnssec = "true";
@@ -88,14 +105,12 @@
       #    ];
       #    dnsovertls = "true";
     };
+
     xserver.videoDrivers = [
       "displaylink"
       # "modesetting"
     ];
-    timesyncd.enable = true;
-    fwupd.enable = true;
-    fprintd.enable = true;
-    envfs.enable = true;
+
     keyd = {
       enable = true;
       keyboards = {
@@ -113,17 +128,18 @@
         };
       };
     };
+
     printing = {
       enable = true;
       drivers = [ pkgs.gutenprint ];
     };
+
     avahi = {
       enable = true;
       nssmdns4 = true;
       openFirewall = true;
     };
-    flatpak.enable = true;
-    pulseaudio.enable = false;
+
     pipewire = {
       enable = true;
       alsa.enable = true;
@@ -134,7 +150,7 @@
       # no need to redefine it in your config for now)
       #media-session.enable = true;
     };
-    getty.autologinUser = "schuasda";
+
     displayManager.sddm = {
       enable = false;
       wayland.enable = true;
@@ -144,13 +160,12 @@
       #   user = "schuasda";
       # };
     };
+
     udev.extraRules = ''
       ACTION=="add", SUBSYSTEM=="usb", DRIVERS=="usb", ATTRS{idVendor}=="32ac", ATTRS{idProduct}=="0018", ATTR{power/wakeup}="disabled", ATTR{driver/1-1.1.1.4/power/wakeup}="disabled"
       ACTION=="add", SUBSYSTEM=="usb", DRIVERS=="usb", ATTRS{idVendor}=="32ac", ATTRS{idProduct}=="0014", ATTR{power/wakeup}="disabled", ATTR{driver/1-1.1.1.4/power/wakeup}="disabled"
     '';
-    gvfs.enable = true;
-    udisks2.enable = true;
-    power-profiles-daemon.enable = true;
+
     tailscale = {
       enable = true;
     };
@@ -177,6 +192,10 @@
         Type = "oneshot";
         User = "schuasda";
       };
+    };
+
+    sleep.settings.Sleep = {
+      HibernateDelaySec = "30m"; # adjust as needed (e.g. "1h", "2h")
     };
   };
 
@@ -338,6 +357,13 @@
       ];
     };
   };
+
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 32 * 1024; # 32 GiB in MiB (match your 32 GB RAM)
+    }
+  ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

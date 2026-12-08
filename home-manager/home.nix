@@ -570,7 +570,7 @@ in
 
               {
                 timeout = 1800; # 30min
-                on-timeout = "systemctl suspend"; # suspend pc
+                on-timeout = "systemctl suspend-then-hibernate"; # suspend pc
               }
             ];
           };
@@ -581,16 +581,14 @@ in
         };
       };
 
-      # Enable firefox
-
-      # Enable Nextcloud
-
       wayland.windowManager.hyprland = {
         configType = "lua";
         enable = true;
 
-        systemd.enable = false;
-        systemd.variables = [ "--all" ];
+        systemd = {
+          enable = false;
+          variables = [ "--all" ];
+        };
 
         plugins = [
         ];
@@ -636,9 +634,6 @@ in
       home.sessionPath = [
         "$HOME/.local/bin"
       ];
-
-      # Let Home Manager install and manage itself.
-
     };
   };
 }

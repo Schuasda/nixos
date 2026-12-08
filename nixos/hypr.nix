@@ -53,7 +53,14 @@
       enable = true;
       package = inputs.hypridle.packages.${pkgs.stdenv.hostPlatform.system}.hypridle;
     };
-    upower.enable = true;
+    upower = {
+      enable = true;
+      usePercentageForPolicy = true;
+      percentageLow = 15;
+      percentageCritical = 8;
+      percentageAction = 5;
+      criticalPowerAction = "Hibernate";
+    };
   };
   # enable the graphical frontend for managing
 
