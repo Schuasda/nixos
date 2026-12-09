@@ -37,6 +37,7 @@ in
     libGLU
     libsecret
 
+    bitwarden-desktop
     wireguard-ui
   ];
 

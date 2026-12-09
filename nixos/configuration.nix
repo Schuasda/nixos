@@ -265,20 +265,23 @@
 
   security = {
     rtkit.enable = true;
-    polkit.extraConfig = ''
-      // Allow users in the 'plugdev' group to mount hardware devices without authentication
-      // in headless (non-active console) sessions.
-      // Change the plugdev group name to what you want.
-      polkit.addRule(function(action, subject) {
-          if ((action.id == "org.freedesktop.udisks2.filesystem-mount" ||
-               action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
-               action.id == "org.freedesktop.udisks2.filesystem-mount-other-seat") &&
-              subject.isInGroup("plugdev"))
-          {
-              return polkit.Result.YES;
-          }
-      });
-    '';
+    polkit = {
+      enable = true;
+      extraConfig = ''
+        // Allow users in the 'plugdev' group to mount hardware devices without authentication
+        // in headless (non-active console) sessions.
+        // Change the plugdev group name to what you want.
+        polkit.addRule(function(action, subject) {
+            if ((action.id == "org.freedesktop.udisks2.filesystem-mount" ||
+                 action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+                 action.id == "org.freedesktop.udisks2.filesystem-mount-other-seat") &&
+                subject.isInGroup("plugdev"))
+            {
+                return polkit.Result.YES;
+            }
+        });
+      '';
+    };
   };
 
   # Enable installation of programs with unfree an licnese.

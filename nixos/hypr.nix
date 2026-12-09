@@ -71,6 +71,7 @@
     login.enableGnomeKeyring = true;
     login.fprintAuth = true;
     hyprlock.enableGnomeKeyring = true;
+    polkit-1.fprintAuth = true;
   };
 
   systemd = {

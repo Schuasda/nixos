@@ -125,7 +125,6 @@ in
           # gittyup
           delta
           bruno
-          bitwarden-desktop
           prusa-slicer
           orca-slicer
           inkscape
