@@ -94,6 +94,7 @@
     pulseaudio.enable = false;
     getty.autologinUser = "schuasda";
     logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+    playerctld.enable = true;
 
     resolved = {
       enable = true;
