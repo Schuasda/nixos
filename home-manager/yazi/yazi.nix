@@ -1,4 +1,10 @@
 { pkgs, inputs, ... }:
+let
+  openCodium = pkgs.writeShellScript "yazi-open-codium" ''
+    export PATH="${pkgs.lib.makeBinPath [ pkgs.bash pkgs.util-linux ]}:$PATH"
+    ${builtins.readFile ./open-codium.sh}
+  '';
+in
 {
   # imports = [
   #   (inputs.nix-yazi-plugins.packages.${pkgs.stdenv.hostPlatform.system}.homeManagerModules.default)
@@ -57,6 +63,13 @@
               for = "unix";
             }
           ];
+          codium = [
+            {
+              run = "${openCodium} %s1";
+              block = true;
+              desc = "Open folder in Codium";
+            }
+          ];
         };
 
         open = {
@@ -66,6 +79,7 @@
               url = "*/";
               use = [
                 "edit"
+                "codium"
                 "open"
                 "reveal"
               ];
@@ -75,6 +89,7 @@
               mime = "text/*";
               use = [
                 "edit"
+                "codium"
                 "reveal"
               ];
             }
@@ -83,6 +98,7 @@
               mime = "image/*";
               use = [
                 "open"
+                "codium"
                 "reveal"
               ];
             }
@@ -91,6 +107,7 @@
               mime = "{audio,video}/*";
               use = [
                 "play"
+                "codium"
                 "reveal"
               ];
             }
@@ -99,6 +116,7 @@
               mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
               use = [
                 "extract"
+                "codium"
                 "reveal"
               ];
             }
@@ -107,6 +125,7 @@
               mime = "application/{json,ndjson}";
               use = [
                 "edit"
+                "codium"
                 "reveal"
               ];
             }
@@ -114,6 +133,7 @@
               mime = "*/javascript";
               use = [
                 "edit"
+                "codium"
                 "reveal"
               ];
             }
@@ -122,6 +142,7 @@
               mime = "inode/empty";
               use = [
                 "edit"
+                "codium"
                 "reveal"
               ];
             }
@@ -135,6 +156,7 @@
               url = "*";
               use = [
                 "open"
+                "codium"
                 "reveal"
               ];
             }
