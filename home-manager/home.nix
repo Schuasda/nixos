@@ -305,6 +305,7 @@ in
             latex
             vue
             css
+            json5
           ];
           config.options = ''
             vim.g.trouble_lualine = false

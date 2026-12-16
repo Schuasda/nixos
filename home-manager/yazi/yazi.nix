@@ -4,6 +4,24 @@ let
     export PATH="${pkgs.lib.makeBinPath [ pkgs.bash pkgs.util-linux ]}:$PATH"
     ${builtins.readFile ./open-codium.sh}
   '';
+  openTerminal = pkgs.writeShellScript "yazi-open-terminal" (builtins.readFile ./open-terminal.sh);
+  kittyTerminalExec = pkgs.writeShellScriptBin "xdg-terminal-exec" ''
+    unset ZELLIJ ZELLIJ_SESSION_NAME ZELLIJ_PANE_ID
+    exec kitty -- "$@"
+  '';
+  openWithRofi = pkgs.writeShellScript "yazi-open-with-rofi" ''
+    export PATH="${
+      pkgs.lib.makeBinPath [
+        pkgs.bash
+        pkgs.glib
+        pkgs.gawk
+        pkgs.findutils
+        pkgs.coreutils
+        pkgs.rofi
+      ]
+    }:$PATH:${kittyTerminalExec}/bin"
+    ${builtins.readFile ./open-with-rofi.sh}
+  '';
 in
 {
   # imports = [
@@ -70,6 +88,13 @@ in
               desc = "Open folder in Codium";
             }
           ];
+          choose = [
+            {
+              run = "${openWithRofi} %s";
+              orphan = true;
+              desc = "Open with… (rofi)";
+            }
+          ];
         };
 
         open = {
@@ -81,6 +106,7 @@ in
                 "edit"
                 "codium"
                 "open"
+                "choose"
                 "reveal"
               ];
             }
@@ -90,6 +116,7 @@ in
               use = [
                 "edit"
                 "codium"
+                "choose"
                 "reveal"
               ];
             }
@@ -99,6 +126,7 @@ in
               use = [
                 "open"
                 "codium"
+                "choose"
                 "reveal"
               ];
             }
@@ -108,6 +136,7 @@ in
               use = [
                 "play"
                 "codium"
+                "choose"
                 "reveal"
               ];
             }
@@ -117,6 +146,7 @@ in
               use = [
                 "extract"
                 "codium"
+                "choose"
                 "reveal"
               ];
             }
@@ -126,6 +156,7 @@ in
               use = [
                 "edit"
                 "codium"
+                "choose"
                 "reveal"
               ];
             }
@@ -134,6 +165,7 @@ in
               use = [
                 "edit"
                 "codium"
+                "choose"
                 "reveal"
               ];
             }
@@ -143,6 +175,7 @@ in
               use = [
                 "edit"
                 "codium"
+                "choose"
                 "reveal"
               ];
             }
@@ -157,6 +190,7 @@ in
               use = [
                 "open"
                 "codium"
+                "choose"
                 "reveal"
               ];
             }
@@ -204,8 +238,16 @@ in
               "g"
               "t"
             ];
-            run = "shell --orphan -- kitty";
-            desc = "Open new terminal in current directory";
+            run = "shell --orphan -- ${openTerminal}";
+            desc = "Open new Zellij tab or terminal in current directory";
+          }
+          {
+            on = [
+              "g"
+              "T"
+            ];
+            run = "shell --orphan -- '${openTerminal} --new-window'";
+            desc = "Open new terminal window (with Zellij) in current directory";
           }
           {
             on = "<C-t>";
