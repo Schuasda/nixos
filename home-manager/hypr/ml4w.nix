@@ -26,6 +26,7 @@
     overrides = {
       "hypr/input.lua" = ./input.lua;
       "hypr/hyprlock.conf" = ./hyprlock.conf;
+      "waybar/themes/ml4w-minimal/config-custom" = ./waybar/config-custom;
     };
 
     settings = {
