@@ -1,7 +1,12 @@
 { pkgs, inputs, ... }:
 let
   openCodium = pkgs.writeShellScript "yazi-open-codium" ''
-    export PATH="${pkgs.lib.makeBinPath [ pkgs.bash pkgs.util-linux ]}:$PATH"
+    export PATH="${
+      pkgs.lib.makeBinPath [
+        pkgs.bash
+        pkgs.util-linux
+      ]
+    }:$PATH"
     ${builtins.readFile ./open-codium.sh}
   '';
   openTerminal = pkgs.writeShellScript "yazi-open-terminal" (builtins.readFile ./open-terminal.sh);

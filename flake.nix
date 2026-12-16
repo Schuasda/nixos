@@ -79,6 +79,21 @@
       #Your custom packages
       # Accessible through 'nix build', 'nix shell', etc
       packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
+      # Runnable flake apps
+      apps = forAllSystems (system: {
+        update-ml4w = {
+          type = "app";
+          program = "${self.packages.${system}.update-ml4w}/bin/update-ml4w";
+          meta.description = "Update pinned ML4W dotfiles to the latest GitHub release";
+        };
+      });
+      # Flake verification checks
+      checks = forAllSystems (system: {
+        ml4w-audit = import ./pkgs/ml4w/audit.nix {
+          pkgs = nixpkgs.legacyPackages.${system};
+          ml4wDotfiles = self.packages.${system}.ml4w-dotfiles;
+        };
+      });
       # Formatter for your nix files, available through 'nix fmt'
       # Other options beside 'alejandra' include 'nixpkgs-fmt'
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixpkgs-fmt);
@@ -87,7 +102,9 @@
       overlays = import ./overlays { inherit inputs; };
       # Reusable nixos modules you might want to export
       # These are usually stuff you would upstream into nixpkgs
-      nixosModules = import ./modules/nixos;
+      nixosModules = {
+        default = import ./modules/nixos;
+      };
       # Reusable home-manager modules you might want to export
       # These are usually stuff you would upstream into home-manager
       homeManagerModules = import ./modules/home-manager;

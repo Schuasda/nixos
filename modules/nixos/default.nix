@@ -16,7 +16,7 @@ with lib;
 
     packages = mkOption {
       type = types.listOf types.package;
-      default = [];
+      default = [ ];
     };
   };
 }

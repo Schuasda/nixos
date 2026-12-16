@@ -1,5 +1,6 @@
 {
   inputs,
+  outputs,
   pkgs ? import <nixpkgs> { },
   ...
 }:
@@ -49,10 +50,6 @@
       eval $(gnome-keyring-daemon --start --daemonize --components=ssh,secrets)
       export SSH_AUTH_SOCK
     '';
-    hypridle = {
-      enable = true;
-      package = inputs.hypridle.packages.${pkgs.stdenv.hostPlatform.system}.hypridle;
-    };
     upower = {
       enable = true;
       usePercentageForPolicy = true;
@@ -76,14 +73,8 @@
 
   systemd = {
     packages = with pkgs; [
-      hyprpolkitagent
       swaynotificationcenter
     ];
-    user.services.hyprpolkitagent = {
-      wantedBy = [ "graphical-session.target" ];
-      wants = [ "graphical-session.target" ];
-      after = [ "graphical-session.target" ];
-    };
   };
 
   xdg.portal = {
@@ -115,7 +106,7 @@
 
     # ml4w dependencies
     killall
-    quickshell
+    outputs.packages.${pkgs.stdenv.hostPlatform.system}.ml4w-quickshell
     kdePackages.qt5compat
     oh-my-posh
     awww
@@ -132,10 +123,7 @@
     figlet
     loupe
     xdg-user-dirs
-    hyprland
     hyprpaper
-    hyprlock
-    hypridle
     hyprpicker
     libnotify
     inotify-tools
