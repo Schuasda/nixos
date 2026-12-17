@@ -39,6 +39,7 @@ in
       enableFishIntegration = true;
       shellWrapperName = "y";
       initLua = ./init.lua;
+
       plugins = with pkgs.unstable.yaziPlugins; {
         git = git;
         lazygit = lazygit;
@@ -49,7 +50,13 @@ in
         bunny = "${inputs.bunny-yazi}";
         rich-preview = rich-preview;
       };
+
+      extraPackages = with pkgs; [
+        rich-cli
+      ];
+
       settings = {
+
         opener = {
           edit = [
             {
@@ -57,6 +64,7 @@ in
               block = true;
             }
           ];
+
           open = [
             {
               run = "xdg-open %s1";
@@ -74,6 +82,7 @@ in
               desc = "Open with Okular";
             }
           ];
+
           extract = [
             {
               run = "ouch d -y %*";
@@ -86,6 +95,7 @@ in
               for = "unix";
             }
           ];
+
           codium = [
             {
               run = "${openCodium} %s1";
@@ -93,6 +103,7 @@ in
               desc = "Open folder in Codium";
             }
           ];
+
           choose = [
             {
               run = "${openWithRofi} %s";
