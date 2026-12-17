@@ -47,7 +47,7 @@ in
         system-clipboard =
           inputs.nix-yazi-plugins.packages.${pkgs.stdenv.hostPlatform.system}.system-clipboard;
         bunny = "${inputs.bunny-yazi}";
-        # system-clipboard.enable = true;
+        rich-preview = rich-preview;
       };
       settings = {
         opener = {
@@ -203,6 +203,30 @@ in
         };
 
         plugin.prepend_previewers = [
+          {
+            url = "*.csv";
+            run = "rich-preview";
+          } # for csv files
+          {
+            url = "*.md";
+            run = "rich-preview";
+          } # for markdown (.md) files
+          {
+            url = "*.rst";
+            run = "rich-preview";
+          } # for restructured text (.rst) files
+          {
+            url = "*.ipynb";
+            run = "rich-preview";
+          } # for jupyter notebooks (.ipynb)
+          {
+            url = "*.json";
+            run = "rich-preview";
+          } # for json (.json) files
+          {
+            url = "*.lang_type";
+            run = "rich-preview";
+          } # for particular language files eg. .py, .go., .lua, etc.
           {
             id = "ouch";
             mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
