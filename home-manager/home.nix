@@ -294,6 +294,21 @@ in
             };
           };
 
+          plugins = {
+            bullets = inputs.lazyvim.lib.lazyConfig {
+              plugin = "bullets-vim/bullets.nvim";
+              opts = {
+                enabled_file_types = [
+                  "markdown"
+                  "text"
+                  "gitcommit"
+                  "tex"
+                  "plaintex"
+                ];
+              };
+            };
+          };
+
           # extraPackages = with pkgs; [ ];
 
           treesitterParsers = with pkgs.vimPlugins.nvim-treesitter-parsers; [
