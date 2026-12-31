@@ -34,6 +34,7 @@ in
 
       imports = [
         inputs.lazyvim.homeManagerModules.default
+        inputs.catppuccin.homeModules.catppuccin
         outputs.homeManagerModules.ml4w
         ./hypr/hypr.nix
       ];
@@ -152,7 +153,7 @@ in
           ungoogled-chromium
           eduvpn-client
           qalculate-qt
-          unstable.rquickshare
+          rquickshare
           inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
 
           unstable.antigravity-cli
@@ -545,7 +546,21 @@ in
           startInBackground = true;
           package = pkgs.nextcloud-client;
         };
+      };
 
+      catppuccin = {
+        enable = true;
+        autoEnable = true;
+        flavor = "mocha";
+
+        vesktop = {
+          enable = true;
+          flavor = "mocha";
+        };
+
+        vscodium = {
+          profiles.default.enable = false;
+        };
       };
 
       # Home Manager is pretty good at managing dotfiles. The primary way to manage

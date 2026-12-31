@@ -54,6 +54,9 @@
 
     # LazyVim
     lazyvim.url = "github:pfassina/lazyvim-nix";
+
+    # catppuccin/nix
+    catppuccin.url = "github:catppuccin/nix";
   };
 
   outputs =
