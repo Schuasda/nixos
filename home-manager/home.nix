@@ -416,6 +416,11 @@ in
           enable = true;
         };
 
+        vesktop = {
+          enable = true;
+          # vencord.settings.enabledThemes =
+        };
+
         zathura = {
           enable = true;
           options = {
