@@ -23,6 +23,7 @@ in
   imports = [
     ./yazi/yazi.nix
     ./ohmyposh/ohmyposh.nix
+    ./zellij/zellij.nix
   ];
 
   nixpkgs.overlays = [ outputs.overlays.unstable-packages ];
@@ -408,13 +409,6 @@ in
           enableFishIntegration = true;
           enableBashIntegration = true;
           git = true;
-        };
-
-        zellij = {
-          enable = true;
-          enableFishIntegration = false;
-          enableBashIntegration = true;
-          exitShellOnExit = true;
         };
 
         ncspot = {
