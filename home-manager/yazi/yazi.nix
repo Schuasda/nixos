@@ -244,6 +244,7 @@ in
             run = "ouch";
           }
         ];
+
         plugin.prepend_fetchers = [
           {
             id = "git";
@@ -291,8 +292,8 @@ in
           }
           {
             on = "<C-t>";
-            run = "cd ~/.local/share/Trash/files";
-            desc = "Go to trash";
+            run = "tab_create ~/.local/share/Trash/files";
+            desc = "Open trash in a new tab";
           }
           {
             on = "S";
